@@ -9,13 +9,13 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv('SECRET_KEY')
-ENVIRONMENT = os.getenv('ENVIRONMENT', 'DEVELOPMENT')
+ENVIRONMENT = os.getenv('ENVIRONMENT')
 
 DEBUG = (ENVIRONMENT != 'PRODUCTION')
 
 ALLOWED_HOSTS = []
 if ENVIRONMENT == 'PRODUCTION':
-    ALLOWED_HOSTS = ['nfkard.ru', 'www.nfkard.ru', 'http://vikivvc9.beget.tech']
+    ALLOWED_HOSTS = ['nfkord.ru', 'vikivvc9.beget.tech']
 else:
     ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
@@ -99,7 +99,7 @@ MIDDLEWARE = [
     'users.middleware.RoleAccessMiddleware',
 
     'django.middleware.security.SecurityMiddleware',
-    # 'whitenoise.middleware.WhiteNoiseMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -181,8 +181,8 @@ STATIC_URL = '/static/'
 MEDIA_URL = '/media/'
 
 if ENVIRONMENT == 'PRODUCTION':
-    STATIC_ROOT = os.path.join(BASE_DIR, '..', 'static')
-    MEDIA_ROOT = os.path.join(BASE_DIR, '..', 'media')
+    STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+    MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 else:
     STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
     MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
